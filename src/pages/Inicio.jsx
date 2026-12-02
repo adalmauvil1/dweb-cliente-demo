@@ -5,6 +5,7 @@ export default function Inicio() {
       <section aria-labelledby="saludo">
         <h1 id="saludo">Hola Asier</h1>
         <p className="introduccion">
+            A última nos vamos todos a casa
           Todo festival empieza con un primer escenario. El nuestro es esta
           página: una aplicación de React que iremos construyendo paso a paso.
         </p>
