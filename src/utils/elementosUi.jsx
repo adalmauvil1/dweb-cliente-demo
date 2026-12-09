@@ -25,3 +25,53 @@ export function crearFilasIntegrantes(integrantes) {
 
   return filas;
 }
+
+export function crearOpciones(opciones) {
+
+  const filas = [];
+  for (const opcion of opciones) {
+      if (opcion == null) continue;
+
+      let valor = opcion;
+      let texto = opcion;
+
+      if (typeof opcion === 'object') {
+        valor = opcion.valor ?? opcion.codigo ?? opcion.id;
+        texto = opcion.texto ?? opcion.nombre ?? opcion.descripcion ?? valor;
+      }
+
+      filas.push(
+        <option key={valor} value={valor}>
+          {texto}
+        </option>
+      );
+    }
+    return filas;
+}
+export function crearFilasActuaciones(actuaciones) {
+  const filas = [];
+  for (const actuacion of actuaciones) {
+    filas.push(
+      <li key={actuacion.id} className="tarjeta-js fila-agenda">
+        <div>
+          <strong>{actuacion.grupo}</strong>
+          <p>{actuacion.fecha} · {actuacion.hora} · {actuacion.escenario}</p>
+        </div>
+      </li>
+    );
+  }
+
+  return filas;
+}
+
+export function crearFilasActuacionesGrupos(actuaciones) {
+  const filas = [];
+  for (const actuacion of actuaciones || []) {
+    filas.push(
+      <li key={actuacion.id} className="fila-agenda">
+        <p>{actuacion.fecha} · {actuacion.hora} · {actuacion.escenario}</p>
+      </li>
+    );
+  }
+  return filas;
+}

@@ -20,6 +20,10 @@ const root = createRoot(document.getElementById('root'));
     if (window.location.pathname === '/cartel') {
       datosPagina.grupos = await apiFestival.listarGrupos();
     }
+    if(window.location.pathname === '/agenda'){
+        datosPagina.agenda = await apiFestival.listarAgenda();
+
+    }
     if (window.location.pathname === '/detalle') {
         const parametros = new URLSearchParams(window.location.search);
       const id = parametros.get('id');

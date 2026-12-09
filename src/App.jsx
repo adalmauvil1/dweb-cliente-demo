@@ -31,7 +31,10 @@ function App({datosPagina}) {
       pagina = <Cartel grupos={datosPagina.grupos} />;
       break;
     case '/agenda':
-        pagina = <Agenda />
+        pagina = <Agenda actuaciones={datosPagina.agenda.actuaciones}
+                         fechas={datosPagina.agenda.fechas}
+                         escenarios={datosPagina.agenda.escenarios}
+                         />
         break;
     case '/detalle':
         pagina = <DetalleGrupo grupo={datosPagina.grupo} />

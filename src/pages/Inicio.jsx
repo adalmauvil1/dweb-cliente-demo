@@ -9,7 +9,26 @@ export default function Inicio() {
           Todo festival empieza con un primer escenario. El nuestro es esta
           página: una aplicación de React que iremos construyendo paso a paso.
         </p>
+
       </section>
+
+        <section class="tarjeta-js">
+
+          <h2>El festival en cifras</h2>
+
+          <ul class="lista-festival">
+
+            <li>Grupos: 8</li>
+
+            <li>Actuaciones: 12</li>
+
+            <li>Fechas: 2</li>
+
+            <li>Escenarios: 3</li>
+
+          </ul>
+
+        </section>
 
       <section aria-labelledby="objetivo">
         <h2 id="objetivo">Paso 1 · Nuestro primer componente</h2>
