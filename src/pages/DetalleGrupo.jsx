@@ -1,7 +1,7 @@
 import * as React from 'react';
 import * as elementosUi from '../utils/elementosUi.jsx';
 
-export default function DetalleGrupo({ grupo }) {
+export default function DetalleGrupo({ grupo, agenda}) {
   const [mostrarIntegrantes, setMostrarIntegrantes] = React.useState(false);
 
   function mostrarOcultarIntegrantes() {
@@ -18,7 +18,7 @@ export default function DetalleGrupo({ grupo }) {
   }
 
   const filas = elementosUi.crearFilasIntegrantes(grupo.integrantes);
-  const actuaciones = elementosUi.crearFilasActuacionesGrupos(grupo.actuaciones);
+  const actuaciones = elementosUi.crearFilasActuacionesGrupos(agenda.actuaciones, grupo.id);
 
   return (
     <section>

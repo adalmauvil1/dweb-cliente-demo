@@ -17,15 +17,10 @@ export default function Inicio() {
           <h2>El festival en cifras</h2>
 
           <ul class="lista-festival">
-
-            <li>Grupos: 8</li>
-
+            <li>Grupos:</li>
             <li>Actuaciones: 12</li>
-
             <li>Fechas: 2</li>
-
             <li>Escenarios: 3</li>
-
           </ul>
 
         </section>

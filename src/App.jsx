@@ -4,6 +4,7 @@ import Eventos from './pages/Eventos.jsx';
 import Cartel from './pages/Cartel.jsx';
 import Agenda from './pages/Agenda.jsx';
 import DetalleGrupo from './pages/DetalleGrupo.jsx';
+import Escenarios from './pages/Escenarios.jsx';
 
 // Un componente es una función que devuelve una descripción de la interfaz.
 // Su nombre empieza por mayúscula para que React lo reconozca como componente.
@@ -19,7 +20,7 @@ function App({datosPagina}) {
   // 3. Añade su enlace al menú y compara ruta para aplicar la clase activo.
   switch (ruta) {
     case '/':
-      pagina = <Inicio />;
+      pagina = <Inicio grupos={datosPagina.grupos} agenda={datosPagina.agenda} />;
       break;
     case '/js-basico':
       pagina = <JsBasico />;
@@ -28,7 +29,7 @@ function App({datosPagina}) {
       pagina = <Eventos />;
       break;
     case '/cartel':
-      pagina = <Cartel grupos={datosPagina.grupos} />;
+      pagina = <Cartel grupos={datosPagina.grupos} agenda={datosPagina.agenda}/>;
       break;
     case '/agenda':
         pagina = <Agenda actuaciones={datosPagina.agenda.actuaciones}
@@ -37,8 +38,11 @@ function App({datosPagina}) {
                          />
         break;
     case '/detalle':
-        pagina = <DetalleGrupo grupo={datosPagina.grupo} />
+        pagina = <DetalleGrupo grupo={datosPagina.grupo} agenda={datosPagina.agenda}/>
         break;
+    case '/escenarios':
+        pagina = <Escenarios agenda={datosPagina.agenda}/>
+    break;
     default:
       // Si la ruta no está definida, mostramos Inicio y destacamos su enlace.
       ruta = '/';
@@ -62,6 +66,7 @@ function App({datosPagina}) {
           <a href="/agenda" className={ruta === '/agenda' ? 'activo' : ''}>Agenda</a>
           <a href="/js-basico" className={ruta === '/js-basico' ? 'activo' : ''}>JS Básico</a>
           <a href="/eventos" className={ruta === '/eventos' ? 'activo' : ''}>Eventos</a>
+          <a href="/escenarios" className={ruta === '/escenarios' ? 'activo' : ''}>Escenarios</a>
         </nav>
       </header>
 

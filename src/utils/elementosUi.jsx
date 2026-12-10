@@ -55,7 +55,7 @@ export function crearFilasActuaciones(actuaciones) {
       <li key={actuacion.id} className="tarjeta-js fila-agenda">
         <div>
           <strong>{actuacion.grupo}</strong>
-          <p>{actuacion.fecha} · {actuacion.hora} · {actuacion.escenario}</p>
+          <p>{actuacion.fecha + ' · ' + actuacion.hora + ' · ' + actuacion.escenario}</p>
         </div>
       </li>
     );
@@ -64,14 +64,51 @@ export function crearFilasActuaciones(actuaciones) {
   return filas;
 }
 
-export function crearFilasActuacionesGrupos(actuaciones) {
+export function crearFilasActuacionesGrupos(actuaciones, grupoId) {
   const filas = [];
-  for (const actuacion of actuaciones || []) {
-    filas.push(
-      <li key={actuacion.id} className="fila-agenda">
-        <p>{actuacion.fecha} · {actuacion.hora} · {actuacion.escenario}</p>
-      </li>
-    );
+  for (const actuacion of actuaciones) {
+      if (actuacion.grupoId === grupoId){
+        filas.push(
+          <li className="fila-agenda">
+            <p>{actuacion.fecha + ' · ' + actuacion.hora +  ' · ' + actuacion.escenario}</p>
+          </li>
+        );
+      }
   }
   return filas;
+}
+
+export function crearFilasEscenarios(agenda){
+    const filas = [];
+    for (const escenario of agenda.escenarios){
+        const actuaciones = crearFilasActuacionesEscenario(agenda.actuaciones, escenario.id);
+        filas.push(
+              <section className="tarjeta-js">
+                <h2>{escenario.nombre}</h2>
+                 <p> {actuaciones.length} actuaciones</p>
+                 <ul className="lista-festival">
+                    {actuaciones}
+                 </ul>
+               </section>
+        );
+    }
+    return filas;
+}
+
+export function crearFilasActuacionesEscenario(actuaciones, escenario){
+    const filas = [];
+    for (const actuacion of actuaciones){
+        if (actuacion.escenarioId === escenario){
+         filas.push(
+                     <li className="fila-agenda">
+                         <div>
+                             <strong>{actuacion.grupo}</strong>
+                             <p>{actuacion.fecha + ' · ' + actuacion.hora}</p>
+                         </div>
+                     </li>
+         );
+        }
+
+    }
+    return filas;
 }

@@ -11,6 +11,8 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
 
   const [orden, setOrden] = React.useState('asc');
 
+  const [grupo, setGrupo] = React.useState('');
+
   function cambiarFecha(evento) {
     setFecha(evento.target.value);
   }
@@ -23,6 +25,10 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
     setOrden(evento.target.value);
   }
 
+  function cambiarGrupo(evento){
+    setGrupo(evento.target.value)
+  }
+
   const visibles = obtenerActuacionesVisibles(actuaciones, fecha, escenario, orden);
   const filas = elementosUi.crearFilasActuaciones(visibles);
 
@@ -30,6 +36,9 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
     <section>
       <h1>Agenda</h1>
       <div className="tarjeta-js filtros-agenda">
+          <label>Grupo
+            <input type="text" name="grupo" onChange={cambiarGrupo}></input>
+          </label>
         <label>Fecha
           <select value={fecha} onChange={cambiarFecha}>
             <option value="">Todas las fechas</option>
@@ -61,6 +70,7 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
     for (const actuacion of actuaciones) {
       if (fecha !== '' && actuacion.fecha !== fecha) continue;
       if (escenario !== '' && actuacion.escenario !== escenario) continue;
+      if (!actuacion.grupo.toLowerCase().includes(grupo.trim().toLowerCase())) continue;
       visibles.push(actuacion);
     }
 
